@@ -1,1 +1,1 @@
-Saya sedang belajar Git.
+Saya sudah memahami Git dasar.
