@@ -24,3 +24,11 @@ Repository ini digunakan untuk mempelajari Git dan GitHub dari dasar.
 
 \- Push, Fetch, dan Pull
 
+
+
+\## Status Pembelajaran
+
+
+
+Sedang mempelajari penggunaan branch dan Pull Request.
+
