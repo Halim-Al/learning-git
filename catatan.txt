@@ -1,1 +1,2 @@
 Saya sudah memahami Git dasar.
+Saya sudah berhasil menghubungkan Git lokal dengan GitHub.
