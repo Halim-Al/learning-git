@@ -1,0 +1,84 @@
+# Git Restore, Reset, dan Revert
+
+Ketiga perintah ini digunakan untuk membatalkan perubahan atau memperbaiki kesalahan dalam Git, tetapi memiliki fungsi berbeda.
+
+## 1. Git Restore
+
+Digunakan untuk mengembalikan perubahan file.
+
+**Membuang perubahan yang belum masuk staging:**
+```bash
+git restore nama-file
+```
+Mengembalikan file ke versi terakhir yang tercatat di staging. Jika belum pernah di-stage, kembali ke commit terakhir.
+
+**Membatalkan staging tanpa membuang edit:**
+```bash
+git restore --staged nama-file
+```
+Mengeluarkan file dari staging area, tetapi perubahan pada file tetap ada.
+
+## 2. Git Reset
+
+Digunakan untuk memindahkan posisi HEAD atau branch ke commit sebelumnya.
+
+Tiga mode utama:
+
+```bash
+git reset --soft HEAD~1
+```
+Membatalkan commit terakhir, tetapi perubahan tetap berada di staging.
+
+```bash
+git reset --mixed HEAD~1
+```
+Membatalkan commit terakhir dan mengembalikan perubahan ke working directory (tidak lagi di staging). Ini adalah mode default.
+
+```bash
+git reset --hard HEAD~1
+```
+Membatalkan commit terakhir sekaligus membuang perubahan pada working directory dan staging.
+
+**Perhatian:** `--hard` berisiko menghilangkan perubahan secara permanen.
+
+## 3. Git Revert
+
+Digunakan untuk membatalkan efek suatu commit dengan membuat commit baru.
+
+```bash
+git revert HASH_COMMIT
+```
+
+Contoh:
+```text
+Sebelum:
+A → B → C
+
+Setelah revert C:
+A → B → C → D
+```
+
+Commit D membalikkan perubahan dari commit C. Riwayat commit C tetap dipertahankan.
+
+## 4. Perbandingan
+
+| Perintah | Fungsi |
+|---|---|
+| restore | Membatalkan perubahan file atau staging |
+| reset | Memindahkan posisi branch/HEAD ke commit sebelumnya |
+| revert | Membatalkan efek commit dengan commit baru |
+
+## 5. Kapan Menggunakannya?
+
+- Salah mengedit file sebelum staging → `git restore`
+- Ingin membatalkan staging → `git restore --staged`
+- Salah commit lokal yang belum dibagikan → `git reset`
+- Ingin membatalkan commit yang sudah di-push ke GitHub → `git revert`
+
+**Inti yang perlu diingat:**
+
+- Restore: memperbaiki perubahan file.
+- Reset: mengubah posisi riwayat branch.
+- Revert: membuat commit baru untuk membatalkan perubahan sebelumnya.
+
+Untuk commit yang sudah dibagikan ke repository bersama, `git revert` umumnya lebih aman daripada `git reset` karena tidak menulis ulang riwayat bersama.
